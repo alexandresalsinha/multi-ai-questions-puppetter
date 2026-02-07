@@ -55,17 +55,18 @@ function removeTags(str) {
 }
 
 const args = [
-        "--disable-dev-shm-usage",
-        "--no-sandbox",
-        "--disable-setuid-sandbox",
-        "--disable-accelerated-2d-canvas",
-        "--disable-gpu",
-        "--lang=en-US,en"
-    ];
+    "--disable-dev-shm-usage",
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-accelerated-2d-canvas",
+    "--disable-gpu",
+    "--lang=en-US,en"
+];
 var browser2;
 
 var pageGlobal;
 
+const prompt = "Diz-me qual a melhor postura em pé, e dicas para manter uma boa postura global em pé";
 // server.listen(app.get('port'), () => {
 //     console.log('Node app is running on port ' + app.get('port'));
 //     console.log('Version:' + VERSION);
@@ -75,11 +76,11 @@ puppeteer.use(StealthPlugin());
 const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 function openAiPages() {
-     (async () => {
+    (async () => {
         var startDate = new Date();
         // puppeteer.use(StealthPlugin());
 
-       
+
         const browser = await puppeteer.launch({
             userDataDir: './user_data',
             headless: false,
@@ -90,11 +91,11 @@ function openAiPages() {
             ignoreHTTPSErrors: true,
             // Increase the internal connection timeout (value in milliseconds)
             // 0 or a very high number like 600000 (10 minutes)
-            protocolTimeout: 0, 
-            
+            protocolTimeout: 0,
+
         });
 
-        const page = await browser.newPage() 
+        const page = await browser.newPage()
         await page.setViewport({ width: 1280, height: 720 });
 
         await page.setExtraHTTPHeaders({
@@ -104,24 +105,23 @@ function openAiPages() {
             'accept-encoding': 'gzip, deflate, br',
             'accept-language': 'en-US,en;q=0.9,en;q=0.8'
         });
-        // page.on('console', msg => console.log(msg));
 
-//         await page.goto('https://chatgpt.com/', {
-//             timeout: 250000,
-//             waitUntil: 'networkidle2',
-//             // waitUntil: 'domcontentloaded'
-//         });
+                await page.goto('https://chatgpt.com/', {
+                    timeout: 250000,
+                    waitUntil: 'networkidle2',
+                    // waitUntil: 'domcontentloaded'
+                });
 
-//         // const navigationPromise = page.waitForNavigation()
-// var anchorLogin = await page.$('#prompt-textarea > p')
-//         await page.evaluate(e => e.click(), anchorLogin);
+        var anchorLogin = await page.$('#prompt-textarea > p')
+                await page.evaluate(e => e.click(), anchorLogin);
 
-//         // await page.click("#prompt-textarea");
-//         await page.type('#prompt-textarea > p', "asfdasfd")
-        
+                // await page.click("#prompt-textarea");
+                await page.type('#prompt-textarea > p', prompt)
+        await page.keyboard.press('Enter');
+
         const pageClaude = await browser.newPage();
 
-         await pageClaude.setViewport({ width: 1280, height: 720 });
+        await pageClaude.setViewport({ width: 1280, height: 720 });
 
         await pageClaude.setExtraHTTPHeaders({
             'user-agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
@@ -131,7 +131,7 @@ function openAiPages() {
             'accept-language': 'en-US,en;q=0.9,en;q=0.8'
         });
         await pageClaude.setDefaultNavigationTimeout(0);
-         await pageClaude.setDefaultTimeout(0);
+        await pageClaude.setDefaultTimeout(0);
         // await pageClaude.goto('https://claude.ai/login', {
         await pageClaude.goto('https://claude.ai/new', {
             timeout: 25000000,
@@ -141,20 +141,20 @@ function openAiPages() {
         const selector = String.raw`.tiptap.ProseMirror`;
         var anchorLogin2 = await pageClaude.$(selector);
         // await pageClaude.evaluate(e => e.click(), anchorLogin2);
-        
-        await pageClaude.type( selector, "asfdasfd")
+
+        await pageClaude.type(selector, prompt)
         var buttons = await pageClaude.$$('button');
         //await pageClaude.evaluate(e => e.click(), buttons[17]);
 
-       
+
         for (let index = 0; index < buttons.length; index++) {
             const element = buttons[index];
             // await pageClaude.evaluate(e => e.name,element);
-              const inlineCss = await element.evaluate(el => el.className);
+            const inlineCss = await element.evaluate(el => el.className);
             // const cssText = await element.evaluate(el => el.style.cssText);
-           
+
             const classNames = await element.evaluate((el) => {
-  // Array.from is necessary because classList is a DOMTokenList, not a standard Array
+                // Array.from is necessary because classList is a DOMTokenList, not a standard Array
                 return Array.from(el.classList);
             });
 
@@ -164,13 +164,9 @@ function openAiPages() {
             }
             // console.log(classNames);
         }
-    
-        // document.querySelectorAll("button")[25].click()
-
-        //dummy selector to keep the page open
         // await pageClaude.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
-        
-        const pageGemini = await browser.newPage();
+
+const pageGemini = await browser.newPage();
 
          await pageGemini.setViewport({ width: 1280, height: 720 });
 
@@ -193,14 +189,41 @@ function openAiPages() {
         var anchorLogin2 = await pageGemini.$(selectorGemini);
         await pageGemini.evaluate(e => e.click(), anchorLogin2);
         
-        await pageGemini.type( selectorGemini, "asfdasfd")
-        // await pageGemini.keyboard.press('Enter');
+        await pageGemini.type( selectorGemini, prompt)
+        await pageGemini.keyboard.press('Enter');
 
         //  var buttons = await pageGemini.$('button');
-        await pageGemini.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
+        // await pageGemini.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
 
-         await delay(500000000);
-    //    await navigationPromise;
+
+        const pageperplexity = await browser.newPage();
+        await pageperplexity.setViewport({ width: 1280, height: 720 });
+        await pageperplexity.setExtraHTTPHeaders({
+            'user-agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
+            'upgrade-insecure-requests': '1',
+            'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+            'accept-encoding': 'gzip, deflate, br',
+            'accept-language': 'en-US,en;q=0.9,en;q=0.8'
+        });
+        await pageperplexity.setDefaultNavigationTimeout(0);
+        await pageperplexity.setDefaultTimeout(0);
+        await pageperplexity.goto('https://www.perplexity.ai/', {
+            timeout: 25000000,
+            waitUntil: 'networkidle2',
+            // waitUntil: 'domcontentloaded'
+        });
+        const selectorPerplexity = String.raw`#ask-input`;
+        var anchorLogin3 = await pageperplexity.$(selectorPerplexity);
+        await pageperplexity.evaluate(e => e.click(), anchorLogin3);
+
+        await pageperplexity.type(selectorPerplexity, prompt)
+        await pageperplexity.keyboard.press('Enter');
+
+        //  var buttons = await pageGemini.$('button');
+        await pageperplexity.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
+
+        await delay(500000000);
+        //    await navigationPromise;
         return;
     })()
 }
