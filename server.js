@@ -66,7 +66,7 @@ var browser2;
 
 var pageGlobal;
 
-const prompt = "Diz-me qual a melhor postura em pé, e dicas para manter uma boa postura global em pé";
+const prompt = process.argv[2] || "Diz-me qual é o banco português que tem menos manutenção de conta e taxas";
 // server.listen(app.get('port'), () => {
 //     console.log('Node app is running on port ' + app.get('port'));
 //     console.log('Version:' + VERSION);
@@ -159,7 +159,7 @@ function openAiPages() {
             });
 
             if (classNames.includes("Button_claude__c_hZy")) {
-                // await pageClaude.evaluate(e => e.click(), element);
+                await pageClaude.evaluate(e => e.click(), element);
                 console.log("Clicked button with Button_claude__c_hZy class:", classNames);
             }
             // console.log(classNames);

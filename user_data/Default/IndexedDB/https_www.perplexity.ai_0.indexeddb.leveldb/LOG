@@ -1,3 +1,34 @@
-2026/02/07-01:36:31.251 e0dc Reusing MANIFEST C:\Dev\multi-ai-questions-puppetter\user_data\Default\IndexedDB\https_www.perplexity.ai_0.indexeddb.leveldb/MANIFEST-000001
-2026/02/07-01:36:31.252 e0dc Recovering log #3
-2026/02/07-01:36:31.260 e0dc Reusing old log C:\Dev\multi-ai-questions-puppetter\user_data\Default\IndexedDB\https_www.perplexity.ai_0.indexeddb.leveldb/000003.log 
+2026/02/09-15:35:59.774 4c70 Reusing MANIFEST C:\Dev\multi-ai-questions-puppetter\user_data\Default\IndexedDB\https_www.perplexity.ai_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/09-15:35:59.775 4c70 Recovering log #33
+2026/02/09-15:35:59.781 4c70 Reusing old log C:\Dev\multi-ai-questions-puppetter\user_data\Default\IndexedDB\https_www.perplexity.ai_0.indexeddb.leveldb/000033.log 
+2026/02/09-15:35:59.782 4c70 Delete type=2 #30
+2026/02/09-15:35:59.782 4c70 Delete type=2 #32
+2026/02/09-15:35:59.782 4c70 Delete type=2 #34
+2026/02/09-15:36:02.867 e4b8 Compacting 1@1 + 1@2 files
+2026/02/09-15:36:02.871 e4b8 Generated table #37@1: 140 keys, 78154 bytes
+2026/02/09-15:36:02.871 e4b8 Compacted 1@1 + 1@2 files => 78154 bytes
+2026/02/09-15:36:02.871 e4b8 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/02/09-15:36:02.872 e4b8 Delete type=2 #25
+2026/02/09-15:36:02.872 e4b8 Delete type=2 #35
+2026/02/09-15:36:07.679 4c70 Level-0 table #39: started
+2026/02/09-15:36:07.696 4c70 Level-0 table #39: 1276565 bytes OK
+2026/02/09-15:36:07.697 4c70 Delete type=0 #33
+2026/02/09-15:36:07.975 fbb8 Level-0 table #41: started
+2026/02/09-15:36:07.981 fbb8 Level-0 table #41: 1064361 bytes OK
+2026/02/09-15:36:07.982 fbb8 Delete type=0 #38
+2026/02/09-15:36:11.566 fbb8 Level-0 table #43: started
+2026/02/09-15:36:11.574 fbb8 Level-0 table #43: 989434 bytes OK
+2026/02/09-15:36:11.575 fbb8 Delete type=0 #40
+2026/02/09-15:36:14.235 fbb8 Compacting 2@0 + 1@1 files
+2026/02/09-15:36:14.243 fbb8 Generated table #44@0: 926 keys, 77111 bytes
+2026/02/09-15:36:14.244 fbb8 Compacted 2@0 + 1@1 files => 77111 bytes
+2026/02/09-15:36:14.244 fbb8 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/02/09-15:36:14.244 fbb8 Delete type=2 #39
+2026/02/09-15:36:14.244 fbb8 Delete type=2 #41
+2026/02/09-15:36:14.244 fbb8 Delete type=2 #43
+2026/02/09-15:36:15.502 fbb8 Compacting 1@1 + 1@2 files
+2026/02/09-15:36:15.506 fbb8 Generated table #45@1: 145 keys, 98314 bytes
+2026/02/09-15:36:15.506 fbb8 Compacted 1@1 + 1@2 files => 98314 bytes
+2026/02/09-15:36:15.507 fbb8 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/02/09-15:36:15.507 fbb8 Delete type=2 #37
+2026/02/09-15:36:15.507 fbb8 Delete type=2 #44
