@@ -119,52 +119,58 @@ function openAiPages() {
                 await page.type('#prompt-textarea > p', prompt)
         await page.keyboard.press('Enter');
 
-        const pageClaude = await browser.newPage();
+        
+        
+        
+        
+        // const pageClaude = await browser.newPage();
 
-        await pageClaude.setViewport({ width: 1280, height: 720 });
+        // await pageClaude.setViewport({ width: 1280, height: 720 });
 
-        await pageClaude.setExtraHTTPHeaders({
-            'user-agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
-            'upgrade-insecure-requests': '1',
-            'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-            'accept-encoding': 'gzip, deflate, br',
-            'accept-language': 'en-US,en;q=0.9,en;q=0.8'
-        });
-        await pageClaude.setDefaultNavigationTimeout(0);
-        await pageClaude.setDefaultTimeout(0);
-        // await pageClaude.goto('https://claude.ai/login', {
-        await pageClaude.goto('https://claude.ai/new', {
-            timeout: 25000000,
-            waitUntil: 'networkidle2',
-            // waitUntil: 'domcontentloaded'
-        });
-        const selector = String.raw`.tiptap.ProseMirror`;
-        var anchorLogin2 = await pageClaude.$(selector);
-        // await pageClaude.evaluate(e => e.click(), anchorLogin2);
+        // await pageClaude.setExtraHTTPHeaders({
+        //     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
+        //     'upgrade-insecure-requests': '1',
+        //     'accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+        //     'accept-encoding': 'gzip, deflate, br',
+        //     'accept-language': 'en-US,en;q=0.9,en;q=0.8'
+        // });
+        // await pageClaude.setDefaultNavigationTimeout(0);
+        // await pageClaude.setDefaultTimeout(0);
+        // // await pageClaude.goto('https://claude.ai/login', {
+        // await pageClaude.goto('https://claude.ai/new', {
+        //     timeout: 25000000,
+        //     waitUntil: 'networkidle2',
+        //     // waitUntil: 'domcontentloaded'
+        // });
+        // await delay(5000);
 
-        await pageClaude.type(selector, prompt)
-        var buttons = await pageClaude.$$('button');
-        //await pageClaude.evaluate(e => e.click(), buttons[17]);
+        // const selector = String.raw`.tiptap.ProseMirror`;
+        // var anchorLogin2 = await pageClaude.$(selector);
+        // // await pageClaude.evaluate(e => e.click(), anchorLogin2);
+
+        // await pageClaude.type(selector, prompt)
+        // var buttons = await pageClaude.$$('button');
+        // //await pageClaude.evaluate(e => e.click(), buttons[17]);
 
 
-        for (let index = 0; index < buttons.length; index++) {
-            const element = buttons[index];
-            // await pageClaude.evaluate(e => e.name,element);
-            const inlineCss = await element.evaluate(el => el.className);
-            // const cssText = await element.evaluate(el => el.style.cssText);
+        // for (let index = 0; index < buttons.length; index++) {
+        //     const element = buttons[index];
+        //     // await pageClaude.evaluate(e => e.name,element);
+        //     const inlineCss = await element.evaluate(el => el.className);
+        //     // const cssText = await element.evaluate(el => el.style.cssText);
 
-            const classNames = await element.evaluate((el) => {
-                // Array.from is necessary because classList is a DOMTokenList, not a standard Array
-                return Array.from(el.classList);
-            });
+        //     const classNames = await element.evaluate((el) => {
+        //         // Array.from is necessary because classList is a DOMTokenList, not a standard Array
+        //         return Array.from(el.classList);
+        //     });
 
-            if (classNames.includes("Button_claude__c_hZy")) {
-                await pageClaude.evaluate(e => e.click(), element);
-                console.log("Clicked button with Button_claude__c_hZy class:", classNames);
-            }
-            // console.log(classNames);
-        }
-        // await pageClaude.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
+        //     if (classNames.includes("Button_claude__c_hZy")) {
+        //         await pageClaude.evaluate(e => e.click(), element);
+        //         console.log("Clicked button with Button_claude__c_hZy class:", classNames);
+        //     }
+        //     // console.log(classNames);
+        // }
+        // // await pageClaude.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
 
 const pageGemini = await browser.newPage();
 
@@ -220,9 +226,10 @@ const pageGemini = await browser.newPage();
         await pageperplexity.keyboard.press('Enter');
 
         //  var buttons = await pageGemini.$('button');
-        await pageperplexity.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
+        // await pageperplexity.waitForSelector('#jhgvjhgfjhgf', { timeout: 0 });
 
-        await delay(500000000);
+        // Keep the browser open indefinitely by awaiting a promise that never resolves.
+        await new Promise(() => { });
         //    await navigationPromise;
         return;
     })()

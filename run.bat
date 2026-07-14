@@ -1,0 +1,1 @@
+node .\server.js "my Lenovo Android tablet even after factory reset still is on an organization. How can i remove MDM, so t´s not connected to an organization"
